@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dreamer: Tic-Tac-Toe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Dreamer</h1>
+    <p class="tagline">Tic-tac-toe with stars and moons</p>
+
+    <label class="mode">Opponent
+      <select id="mode">
+        <option value="hard">Computer, hard</option>
+        <option value="easy">Computer, easy</option>
+        <option value="two">Two players</option>
+      </select>
+    </label>
+
+    <p id="status" role="status"></p>
+    <div id="board" role="group" aria-label="Board"></div>
+
+    <dl class="scores">
+      <div><dt>Stars</dt><dd id="score-X">0</dd></div>
+      <div><dt>Draws</dt><dd id="score-draw">0</dd></div>
+      <div><dt>Moons</dt><dd id="score-O">0</dd></div>
+    </dl>
+
+    <button id="new-game" type="button">New game</button>
+  </main>
+  <script src="logic.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

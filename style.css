@@ -1,0 +1,63 @@
+:root {
+  --night: #151a3a;
+  --cell: #232a57;
+  --cell-hover: #2e376e;
+  --text: #f1efe6;
+  --muted: #b3b8dc;
+  --star: #ffd166;
+  --moon: #a9c9ff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background: var(--night);
+  color: var(--text);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+main { width: min(100%, 360px); text-align: center; }
+h1 { margin: 0; font: 600 44px/1.1 Georgia, serif; }
+.tagline { margin: 6px 0 24px; color: var(--muted); }
+.mode { display: flex; justify-content: space-between; align-items: center; }
+select, #new-game {
+  font: inherit;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+select { color: var(--text); background: var(--cell); border: 1px solid #555fa3; }
+#status { margin: 20px 0 12px; font-size: 20px; min-height: 30px; }
+#board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.cell {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--cell);
+  color: var(--star);
+}
+.cell.O { color: var(--moon); }
+.cell:not([aria-disabled="true"]) { cursor: pointer; }
+.cell:not([aria-disabled="true"]):hover { background: var(--cell-hover); }
+.cell svg { display: block; width: 58%; margin: auto; fill: currentColor; }
+.cell.win { background: currentColor; }
+.cell.win svg { fill: var(--night); }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.scores { display: grid; grid-template-columns: repeat(3, 1fr); margin: 20px 0; }
+.scores dt { color: var(--muted); }
+.scores dd { margin: 0; font-size: 26px; font-variant-numeric: tabular-nums; }
+#new-game {
+  width: 100%;
+  border: 0;
+  background: var(--star);
+  color: var(--night);
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cell svg { animation: appear 0.18s ease-out; }
+  @keyframes appear { from { transform: scale(0.5); opacity: 0; } }
+}
